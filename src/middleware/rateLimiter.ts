@@ -9,8 +9,8 @@ import {Request, Response, NextFunction} from "express"
 // const rateLimiter = new RateLimiterMemory(opts);
 
 const rateLimiter = new RateLimiterMemory({
-  points: 10,
-  duration: 60
+  points: 500, //to requests allowed 
+  duration: 60 //per 60 sec
 });
 
 export const rateLimiterMidd = async (req: Request, res: Response, next: NextFunction) => {

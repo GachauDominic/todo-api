@@ -35,8 +35,8 @@ export const checkRole = (requiredRole: "admin" | "user" | "both")=>{
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer")) {
-        res.status(401).json({message: "Unauthorized"});
-        return;
+      res.status(401).json({message: "Unauthorized"});
+      return;
     }
 
     const token = authHeader.split(" ")[1];
@@ -68,8 +68,6 @@ export const checkRole = (requiredRole: "admin" | "user" | "both")=>{
           res.status(401).json({message:"Invalid token payload"})
           return;
       }
-
-      
     } catch (error) {
       res.status(500).json({message: "Invalid token"})
       return;

@@ -23,7 +23,7 @@ export default function (){
   const res = http.get(`${BASE_URL}/todos`, {
     headers: {
       'Content-Type': 'application/json',
-      // 'Aurhorization': `Bearer ${token}`,
+      // 'Authorization': `Bearer ${token}`,
     },
   }) ;
 

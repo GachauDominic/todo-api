@@ -34,7 +34,7 @@ export const createUserController = async(req: Request, res:Response)=>{
         "verify your account",
         `Hello ${user.lastName}, your verification code is: ${verificationCode}`,
         `<div>
-          <h2>Hello ${user.lastName} </h2>  
+        <h2>Hello ${user.lastName} </h2>  
         <p>Your verificaton code is: <strong> ${verificationCode} </strong> </p>
         <p> Enter this code to verify your account </p>
         </div>`
@@ -176,7 +176,7 @@ export const loginUserController = async (req: Request, res: Response) => {
     "fist-name": userExisting.firstName,
     "last-name": userExisting.lastName,
     "role": userExisting.role,
-    "exp": Math.floor(Date.now() / 1000) + 60*60*24 //token expires in 1 minute
+    "exp": Math.floor(Date.now() / 1000) + 60*60*24 //token expires in 1 day i.e 60sec*60min-per-hour*24hr
    }
 
    //generate a JWT (json web token) 

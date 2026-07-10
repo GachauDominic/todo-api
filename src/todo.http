@@ -5,7 +5,7 @@ GET http://localhost:8080
 ### Create a todo
 POST http://localhost:8080/todo
 Content-Type: application/json
-#remember that the userID must match an existing one int rhe pgAdmin table and the column names must also match those in your schema
+#remember that the userID must match an existing one in the pgAdmin table and the column names must also match those in your schema
 
 {
     "userId": 17,
