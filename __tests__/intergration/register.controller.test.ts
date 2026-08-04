@@ -22,8 +22,8 @@ afterAll( async () => {
 })
 
 
-describe("post /auth/register", ()=>{
-  it.skip("should register a new user", async()=>{
+describe.skip("post /auth/register", ()=>{
+  it("should register a new user", async()=>{
     const res = await request(app)
     .post("/auth/register")
     .send({

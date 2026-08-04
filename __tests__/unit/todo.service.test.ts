@@ -41,7 +41,6 @@ describe("Todo service", ()=>{
       })
 
       const result = await createTodoService(todo)
-=
 			expect(db.insert).toHaveBeenCalledWith(TodoTable)
 			expect(result).toEqual(inserted)
 		})
