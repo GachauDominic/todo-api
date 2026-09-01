@@ -26,7 +26,7 @@ export const createUserController = async(req: Request, res:Response)=>{
 
     const createUser = await CreateUserService(user)
     if (!createUser) {
-      return res.json({message: "User not created !"})
+      return res.status(400).json({message: "User not created !"})
     }
     try {
       await sendMail(
