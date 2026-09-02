@@ -12,7 +12,7 @@ const initializeApp = ()=> {
   //middleware
   // be ware that the cors should be used after the first two express 
   app.use(cors({
-    origin: "https://todo-client-iota-ten.vercel.app",
+    origin: "https://todo-client-2.vercel.app",
     methods: ["GET", "POST", "PUT", "DELETE" ],
   }))
 
