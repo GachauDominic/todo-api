@@ -54,7 +54,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await db.delete(TodoTable).where(eq(TodoTable.userId, userId));
   await db.delete(UsersTable).where(eq(UsersTable.email, testUser.email));
-  await db.$client.end();
 });
 
 describe("todo API intergration test", () => {
