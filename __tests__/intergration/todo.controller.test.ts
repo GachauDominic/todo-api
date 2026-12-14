@@ -1,7 +1,8 @@
 import request from "supertest";
 import db from "../../src/Drizzle/db";
-import { eq, is } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import app from "../../src/index";
+import { afterAll, beforeAll, describe, expect, it, test } from "@jest/globals";
 import { TodoTable, UsersTable } from "../../src/Drizzle/schema";
 import bcrypt from "bcryptjs";
 
@@ -78,7 +79,7 @@ describe("todo API intergration test", () => {
 
   it("should get all todos", async () => {
     const res = await request(app)
-      .post("/todos")
+      .get("/todos")
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.statusCode).toBe(200);
