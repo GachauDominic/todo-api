@@ -113,22 +113,25 @@ describe("Todo service", ()=>{
 
   //update todo by id test
   describe("updateTodoByIdService", ()=>{
-    it("should update a todo and return a success message", async()=>{
+    it("should update a todo and return it", async()=>{
+      const updatedTodo = { id: 1, todoName: "Todo 1", userId: 1 };
       (db.update as jest.Mock).mockReturnValue({
         set: jest.fn().mockReturnValue({
-          where: jest.fn().mockReturnValueOnce(undefined)
+          where: jest.fn().mockReturnValue({
+            returning: jest.fn().mockResolvedValueOnce([updatedTodo])
+          })
         })
       })
 
       const result = await updateTodoByIdService(1, {
         todoName: "Todo 1",
-        descrption: "updated",
+        description: "updated",
         userId: 1,
         dueDate: new Date(),
       })
 
       expect(db.update).toHaveBeenCalledWith(TodoTable)
-      expect(result).toBe("Todo updated successfully!")
+      expect(result).toEqual(updatedTodo)
     })
   })
 
